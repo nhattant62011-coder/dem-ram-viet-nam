@@ -6,7 +6,7 @@ compatibility_date = "2026-11-27"
 [[d1_databases]]
 binding = "DB"
 database_name = "dem-ram-viet-nam"
-database_id = "f356ac3a-c8dc-4838-94a4-269bcff3f356"
+database_id = "b9fedd92-17bc-4d1b-b406-4d4cfe085120"
 
 [[r2_buckets]]
 binding = "MEDIA"
