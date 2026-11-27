@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d18">
+  <title>Đêm Rằm Việt Nam | Lễ hội ánh sáng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home">🏮 <span>ĐÊM RẰM</span></a>
+    <nav id="nav">
+      <a href="#home">Trang chủ</a>
+      <a href="#explore">Khám phá</a>
+      <a href="#create">Sáng tạo AI</a>
+      <a href="#gallery">Triển lãm</a>
+      <a href="#memories">Kỷ niệm</a>
+    </nav>
+    <div class="account-area">
+      <span id="userLabel"></span>
+      <button class="btn btn-outline" id="loginOpen">Đăng nhập</button>
+      <button class="btn" id="registerOpen">Đăng ký</button>
+      <button class="btn btn-outline hidden" id="logoutBtn">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="moon"></div>
+      <div class="hero-content">
+        <span class="eyebrow">LỄ HỘI VĂN HÓA VIỆT NAM</span>
+        <h1>Đêm Rằm<br><em>Việt Nam</em></h1>
+        <p>Thắp sáng ký ức tuổi thơ – Lan tỏa vẻ đẹp văn hóa Trung Thu.</p>
+        <a href="#explore" class="btn hero-btn">Bắt đầu khám phá ✨</a>
+      </div>
+      <div class="hero-lantern lantern-a">🏮</div>
+      <div class="hero-lantern lantern-b">🏮</div>
+      <div class="hero-lantern lantern-c">🏮</div>
+      <div class="hero-bottom">MỘT MÙA TRĂNG – NGÀN ĐIỀU KỲ DIỆU</div>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading">
+        <span class="eyebrow">01 / KHÁM PHÁ</span>
+        <h2>Ánh sáng truyền thống</h2>
+        <p>Khám phá những chiếc đèn lồng gắn liền với tuổi thơ Việt Nam.</p>
+      </div>
+      <div class="card-grid" id="lanternGrid"></div>
+      <div class="music-panel">
+        <div><strong>♪ Nhạc nền đêm rằm</strong><small>Bật nhạc khi em muốn tận hưởng không khí lễ hội.</small></div>
+        <button class="btn btn-outline" id="musicBtn">Bật nhạc</button>
+        <label>Âm lượng <input id="volume" type="range" min="0" max="100" value="35"></label>
+        <audio id="backgroundMusic" loop></audio>
+      </div>
+    </section>
+
+    <section class="section create-section" id="create">
+      <div class="section-heading">
+        <span class="eyebrow">02 / SÁNG TẠO</span>
+        <h2>Xưởng nghệ thuật AI</h2>
+        <p>Chọn ý tưởng để chuẩn bị tác phẩm Trung Thu của riêng em.</p>
+      </div>
+      <div class="creator">
+        <form id="artForm" class="creator-form">
+          <label>Tên tác phẩm<input id="artName" maxlength="60" placeholder="Ví dụ: Ánh trăng tuổi thơ" required></label>
+          <label>Mô tả tác phẩm<textarea id="artDescription" maxlength="200" placeholder="Mô tả ý tưởng của em..."></textarea></label>
+          <label>Hình dáng
+            <select id="artShape">
+              <option>Ngôi sao</option><option>Hình tròn</option>
+              <option>Con cá</option><option>Con bướm</option>
+              <option>Thỏ</option><option>Khối lập phương</option>
+            </select>
+          </label>
+          <label>Màu sắc
+            <select id="artColor">
+              <option>Vàng</option><option>Đỏ</option><option>Xanh</option>
+              <option>Tím</option><option>Hồng</option>
+            </select>
+          </label>
+          <label>Bối cảnh
+            <select id="artScene">
+              <option>Phố cổ Hội An</option><option>Dòng sông đêm</option>
+              <option>Ngôi nhà thân thương</option><option>Sân trường</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Xem trước ý tưởng ✨</button>
+          <p class="hint">Bản hiện tại tạo bản xem trước. Tạo ảnh AI thật sẽ được kết nối ở bước tích hợp API.</p>
+        </form>
+        <div class="art-preview" id="artPreview">
+          <div class="preview-moon">🌕</div>
+          <div class="preview-art" id="previewEmoji">🏮</div>
+          <h3 id="previewName">Tác phẩm của em</h3>
+          <p id="previewInfo">Ý tưởng sẽ xuất hiện tại đây.</p>
+          <button class="btn btn-outline" id="saveArtBtn">Lưu vào bộ sưu tập</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <span class="eyebrow">03 / TRIỂN LÃM</span>
+        <h2>Không gian tỏa sáng</h2>
+        <p>Cùng chiêm ngưỡng và bình chọn những tác phẩm nổi bật.</p>
+      </div>
+      <div class="filter-row">
+        <button class="filter active" data-filter="all">Tất cả</button>
+        <button class="filter" data-filter="ai">Tác phẩm AI</button>
+        <button class="filter" data-filter="class">Sản phẩm lớp</button>
+      </div>
+      <div class="card-grid" id="galleryGrid"></div>
+      <div class="top-three" id="topThree"></div>
+    </section>
+
+    <section class="section memory-section" id="memories">
+      <div class="section-heading">
+        <span class="eyebrow">04 / KỶ NIỆM</span>
+        <h2>Góc nhỏ ký ức</h2>
+        <p>Lưu lại những câu chuyện đẹp của mùa trăng.</p>
+      </div>
+      <form id="memoryForm" class="memory-form">
+        <textarea id="memoryText" maxlength="500" placeholder="Viết một lời nhắn hoặc kỷ niệm của em..." required></textarea>
+        <button class="btn" type="submit">Gửi kỷ niệm</button>
+      </form>
+      <div class="memory-grid" id="memoryGrid"></div>
+    </section>
+
+    <section class="section profile-section" id="profile">
+      <div class="section-heading">
+        <span class="eyebrow">05 / TÀI KHOẢN</span>
+        <h2>Hồ sơ của em</h2>
+        <p>Quản lý tác phẩm và hoạt động của tài khoản.</p>
+      </div>
+      <div class="profile-card" id="profileCard">
+        <div class="avatar">🌙</div>
+        <h3 id="profileName">Khách tham quan</h3>
+        <p id="profileEmail">Đăng nhập để xem hồ sơ của em.</p>
+        <div class="profile-stats">
+          <div><strong id="artCount">0</strong><span>Tác phẩm</span></div>
+          <div><strong id="voteCount">0</strong><span>Lượt bình chọn</span></div>
+          <div><strong id="memoryCount">0</strong><span>Kỷ niệm</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand">🏮 ĐÊM RẰM VIỆT NAM</div>
+    <p>Thắp sáng ký ức – Gìn giữ nét đẹp văn hóa Việt.</p>
+    <small>© 2026 Đêm Rằm Việt Nam</small>
+  </footer>
+
+  <div class="modal hidden" id="authModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-symbol">🏮</div>
+      <h2 id="authTitle">Đăng nhập</h2>
+      <p id="authSubtitle">Chào mừng em trở lại đêm hội.</p>
+      <form id="authForm">
+        <label id="nameField" class="hidden">Tên hiển thị
+          <input id="displayName" maxlength="40" autocomplete="name">
+        </label>
+        <label>Email
+          <input id="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Mật khẩu
+          <input id="password" type="password" minlength="8" autocomplete="current-password" required>
+        </label>
+        <label id="confirmField" class="hidden">Nhập lại mật khẩu
+          <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password">
+        </label>
+        <p class="form-message" id="authMessage"></p>
+        <button class="btn full-width" id="authSubmit" type="submit">Đăng nhập</button>
+      </form>
+      <p class="switch-auth" id="switchAuth">Chưa có tài khoản? <a href="#" id="switchAuthLink">Đăng ký</a></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

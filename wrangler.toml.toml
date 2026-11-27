@@ -1,0 +1,13 @@
+
+name = "dem-ram-viet-nam-api"
+main = "worker/index.js"
+compatibility_date = "2026-11-27"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dem-ram-viet-nam"
+database_id = "THAY_DATABASE_ID_CUA_EM"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "dem-ram-viet-nam-media"
