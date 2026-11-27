@@ -6,7 +6,7 @@ compatibility_date = "2026-11-27"
 [[d1_databases]]
 binding = "DB"
 database_name = "dem-ram-viet-nam"
-database_id = "THAY_DATABASE_ID_CUA_EM"
+database_id = "f356ac3a-c8dc-4838-94a4-269bcff3f356"
 
 [[r2_buckets]]
 binding = "MEDIA"
